@@ -1,1 +1,13 @@
-{"name":"KOMPO","short_name":"KOMPO","display":"standalone","start_url":"./","icons":[{"src":"kompo-icon.png","sizes":"1024x1024","type":"image/png"}]}
+{
+  "name": "KOMPO",
+  "short_name": "KOMPO",
+  "display": "standalone",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "kompo-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
