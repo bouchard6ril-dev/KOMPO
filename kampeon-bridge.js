@@ -19,13 +19,20 @@
   document.head.append(style);
   const status = root.querySelector('#kompoBridgeStatus');
   function selectedPlayers() {
+    // La composition est la donnée pérenne de KOMPO. Ne pas dépendre des
+    // variables JS de l'interface : elles peuvent être encapsulées suivant la
+    // version de l'application.
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('kompo-2-duo') || '{}'); } catch (_) {}
+    const shirts = { GB:1, DG:2, DD:3, MG:4, MCG:5, MCD:6, MD:7, AC:8, R1:9, R2:10, R3:11, R4:12, V1:13, V2:14, V3:15, V4:16 };
     const result = [];
-    Object.entries(assignments).forEach(([slot, name]) => {
+    Object.entries(saved).forEach(([slot, name]) => {
       if (!slot.startsWith('team1-') || !name) return;
-      const player = players.find(candidate => candidate.name === name);
-      if (!player) return;
       const position = slot.replace('team1-', '');
-      result.push({ source_name:player.name, photo_off:player.file, shirt_number:Number(positions[position]) || null, position_code:position, starting:true });
+      // Le portrait affiché par KOMPO est le portrait officiel de la
+      // composition. Il est conservé dans le snapshot du match KAMPEON.
+      const portrait = document.querySelector('[data-slot="'+CSS.escape(slot)+'"] img');
+      result.push({ source_name:String(name), photo_off:portrait?.src || '', shirt_number:shirts[position] || null, position_code:position, starting:true });
     });
     return result.sort((a, b) => (a.shirt_number || 99) - (b.shirt_number || 99));
   }
